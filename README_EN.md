@@ -2,7 +2,11 @@
 
 # Telegram Video Downloader
 
-Chrome Extension for Downloading Videos and Images from Telegram Web
+Chrome extension for downloading videos, photos and **whole sticker & emoji packs** from Telegram Web
+
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-3390ec)
+![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-4285f4)
+![License MIT](https://img.shields.io/badge/license-MIT-2fbf71)
 
 [📥 Download](https://github.com/hOvannes7/telegram-video-downloader/archive/refs/heads/main.zip) • [📖 Usage Guide](USAGE.md)
 
@@ -10,113 +14,83 @@ Chrome Extension for Downloading Videos and Images from Telegram Web
 
 </div>
 
+## ✨ Screenshots
+
+> The screenshots were taken with the Russian interface; the extension follows your browser language (English / Russian).
+
+### Download button on videos and photos
+
+Hover over media in a chat and a **Download** button appears in the corner.
+
+<p align="center">
+  <img src="docs/screenshots/download-button.png" alt="Download button on a video in Telegram Web" width="413">
+</p>
+
+### Download progress
+
+A card with a progress ring, size, speed and time left. You can cancel a download, or retry if it fails.
+
+<p align="center">
+  <img src="docs/screenshots/download-progress.png" alt="Video download progress card" width="620">
+</p>
+
+### A whole sticker or emoji pack in one click
+
+Instead of a button on every emoji there is a single **Download pack** button in the set window. You get one ZIP archive.
+
+<p align="center">
+  <img src="docs/screenshots/emoji-pack.png" alt="Download pack button in the emoji set window" width="420">
+</p>
+
 ## 🚀 Quick Start
 
 ### Installation
 
-1. Open Chrome → `chrome://extensions/`
-2. Enable **Developer Mode** (toggle in the top right)
-3. Click **Load unpacked**
-4. Select the extension folder
-5. Done!
+1. [Download the archive](https://github.com/hOvannes7/telegram-video-downloader/archive/refs/heads/main.zip) and unzip it
+2. Open Chrome → `chrome://extensions/`
+3. Enable **Developer Mode**
+4. Click **Load unpacked** and select the extension folder
+
+> Requires Chrome 111 or newer. Also works in other Chromium browsers (Edge, Brave, Opera).
 
 ### Usage
 
 1. Open [Telegram Web](https://web.telegram.org/)
-2. Find a video or image to download
-3. Click the **⬇ Download** button on the media
-4. File will be saved to your Downloads folder
+2. **Videos and photos** — hover the media and click **Download**
+3. **Stickers and emoji** — click any item of a set and press **Download pack**
 
 ## 🔥 Features
 
-- **Unlimited downloads** — no restrictions or limits
-- **2 versions support** — works with `/a/` and `/k/` Telegram Web
-- **Privacy** — no telemetry, no analytics, no external requests
-- **Modern design** — buttons styled like Telegram
-- **Fast loading** — uses Range API for efficient downloads
+- **Whole pack in one click** — one button per set, not one per emoji
+- **Nice progress UI** — speed, time left, cancel and retry
+- **Light and dark themes** — follows the Telegram theme
+- **Both `/a/` and `/k/` versions**
+- **English and Russian** UI — picked from the browser language
+- **Privacy** — no telemetry, no external requests, the manifest only targets `web.telegram.org`
+
+> **About animated stickers.** `.tgs` stickers are drawn on the page in a canvas and the source file is not available, so they are not included in the ZIP — the extension tells you how many were skipped. Static (`.webp`) and video (`.webm`) stickers are downloaded in full.
 
 ## 📁 Project Structure
 
 ```
-├── manifest.json         # Extension config (Manifest V3)
-├── background.js         # Service Worker
-├── content_tg.js         # Content Script (download buttons)
-├── inject.js             # Inject Script (file download logic)
-├── popup.html            # Popup interface
-├── popup.js              # Popup logic
+├── manifest.json
+├── src/
+│   ├── i18n.js        # UI strings (ru / en)
+│   ├── zip.js         # dependency-free ZIP writer
+│   ├── ui.js          # buttons and progress cards
+│   ├── download.js    # video (Range) and photo downloads
+│   ├── pack.js        # whole sticker / emoji pack download
+│   └── content.js     # finds media in the DOM, adds buttons
+├── styles/content.css # styles (Telegram light and dark themes)
+├── popup/             # extension popup
+├── docs/screenshots/  # README screenshots
 └── icons/
-    ├── 16.png            # Toolbar icon
-    ├── 48.png            # Extensions page icon
-    └── 128.png           # Details/Store icon
 ```
-
-## 🎨 Design
-
-### Download Buttons
-- Semi-transparent blue background (`rgba(51,144,236,0.8)`)
-- SVG download icon
-- Hover effects
-- Adaptive sizing for different screens
-
-### Progress Bar
-- Dark semi-transparent background
-- Smooth animation
-- Auto-hide after completion
-- Dark theme support
-
-## 🔒 Security & Privacy
-
-- ✅ Direct download from Telegram CDN
-- ✅ No external requests (except file downloads)
-- ✅ No telemetry or analytics
-- ✅ Minimal data storage (clientId only)
-- ✅ No redirects on install/uninstall
-
-## 🛠 Development
-
-### Requirements
-- Google Chrome or Chromium-based browser
-- Developer mode for extensions
-
-### Testing
-1. Install extension in developer mode
-2. Open Telegram Web
-3. Test video and image downloads
-4. Check both versions (`/a/` and `/k/`)
-
-## ❓ FAQ
-
-**Q: Are there any download limits?**  
-A: No. The extension is completely unlimited.
-
-**Q: Do I need to register?**  
-A: No. Works immediately after installation.
-
-**Q: Is it safe?**  
-A: Yes. No data is sent to third parties. Files are downloaded directly from Telegram servers.
-
-**Q: Where are files saved?**  
-A: To your browser's default Downloads folder.
-
-## 🔧 Troubleshooting
-
-### Download button not appearing
-1. Refresh Telegram Web page (F5)
-2. Check that extension is enabled in `chrome://extensions/`
-3. Make sure you're using `/a/` or `/k/` version
-
-### Download stuck
-1. Check your internet connection
-2. Refresh page and try again
-
-### Download failed error
-1. File may be unavailable or deleted
-2. Check that you're logged in to Telegram
-
-## 📄 License
-
-MIT License — free to use, modify, and distribute.
 
 ## ⚠️ Disclaimer
 
-This extension is provided "as is", without any warranties. Use at your own risk. Authors are not responsible for any misuse.
+This project is not affiliated with or endorsed by Telegram. Only download content you have the right to, and respect other people's copyright and privacy.
+
+## 📄 License
+
+[MIT](LICENSE)

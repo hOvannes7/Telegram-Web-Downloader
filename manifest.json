@@ -1,32 +1,37 @@
 {
-   "action": {
-      "default_icon": {
-         "16": "icons/16.png",
-         "48": "icons/48.png",
-         "128": "icons/128.png"
-      },
-      "default_popup": "popup.html"
-   },
-   "background": {
-      "service_worker": "background.js"
-   },
-   "content_scripts": [ {
-      "js": [ "content_tg.js" ],
-      "matches": [ "https://web.telegram.org/*" ]
-   } ],
-   "description": "Download videos and images from Telegram Web",
-   "host_permissions": [ "http://*/*", "https://*/*" ],
-   "icons": {
+  "manifest_version": 3,
+  "name": "Telegram Video Downloader",
+  "version": "2.0.0",
+  "description": "Download videos, photos and whole sticker & emoji packs from Telegram Web",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Telegram Video Downloader",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
       "16": "icons/16.png",
       "48": "icons/48.png",
       "128": "icons/128.png"
-   },
-   "manifest_version": 3,
-   "name": "Telegram Video Downloader",
-   "permissions": [ "storage" ],
-   "version": "1.0.0",
-   "web_accessible_resources": [ {
-      "matches": [ "*://*/*" ],
-      "resources": [ "popup.html", "icons/*", "inject.js" ]
-   } ]
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/*"],
+      "js": [
+        "src/i18n.js",
+        "src/zip.js",
+        "src/ui.js",
+        "src/download.js",
+        "src/pack.js",
+        "src/content.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
 }
