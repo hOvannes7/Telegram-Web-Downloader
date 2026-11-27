@@ -1,6 +1,6 @@
 <div align="center">
 
-# Telegram Video Downloader
+# Telegram Video Downloader (web)
 
 Chrome extension for downloading videos, photos and **whole sticker & emoji packs** from Telegram Web
 
