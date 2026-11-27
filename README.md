@@ -1,6 +1,6 @@
 <div align="center">
 
-# Telegram Video Downloader
+# Telegram Video Downloader (web)
 
 Расширение Chrome для скачивания видео, фото и **целых паков стикеров и эмодзи** из Telegram Web
 
