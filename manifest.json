@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Telegram Video Downloader",
-  "version": "2.0.0",
-  "description": "Download videos, photos and whole sticker & emoji packs from Telegram Web",
+  "version": "2.1.2",
+  "description": "Download videos, photos, stories and whole sticker & emoji packs from Telegram Web",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/16.png",

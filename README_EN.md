@@ -2,7 +2,7 @@
 
 # Telegram Video Downloader (web)
 
-Chrome extension for downloading videos, photos and **whole sticker & emoji packs** from Telegram Web
+Chrome extension for downloading videos, photos, **stories** and **whole sticker & emoji packs** from Telegram Web
 
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-3390ec)
 ![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-4285f4)
@@ -57,10 +57,12 @@ Instead of a button on every emoji there is a single **Download pack** button in
 
 1. Open [Telegram Web](https://web.telegram.org/)
 2. **Videos and photos** — hover the media and click **Download**
-3. **Stickers and emoji** — click any item of a set and press **Download pack**
+3. **Stories** — open a story and press the round **Download** button on the video (top-right corner)
+4. **Stickers and emoji** — click any item of a set and press **Download pack**
 
 ## 🔥 Features
 
+- **Stories** — a dedicated button on the story itself that saves the story currently on screen
 - **Whole pack in one click** — one button per set, not one per emoji
 - **Nice progress UI** — speed, time left, cancel and retry
 - **Light and dark themes** — follows the Telegram theme

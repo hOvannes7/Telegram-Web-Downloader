@@ -79,7 +79,9 @@
       const res = await fetch(url, { method: 'GET', headers: { Range: `bytes=${start}-` }, signal });
       if (res.status !== 200 && res.status !== 206) throw new Error(T.t('httpError', res.status));
 
-      const type = (res.headers.get('Content-Type') || '').split(';')[0].trim();
+      let type = (res.headers.get('Content-Type') || '').split(';')[0].trim();
+      // У blob:-ссылок (например, истории) тип бывает пустым — считаем это mp4
+      if (url.startsWith('blob:') && (!type || type === 'application/octet-stream')) type = 'video/mp4';
       if (!/^(video|audio)\//.test(type)) throw new Error(T.t('notMedia', type || '?'));
       mime = type;
 

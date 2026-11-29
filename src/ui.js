@@ -106,6 +106,25 @@
     return btn;
   }
 
+  /** Круглая кнопка «Скачать историю», закреплённая в углу экрана просмотрщика историй. */
+  function createStoryButton({ onClick }) {
+    const btn = h('button', 'tvd-story-btn');
+    btn.type = 'button';
+    btn.title = T.t('downloadStory');
+    btn.setAttribute('aria-label', T.t('downloadStory'));
+    btn.append(icon('download', 20, 2.3));
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onClick(btn);
+    });
+    // Клики и нажатия не должны ставить историю на паузу / листать её
+    for (const type of ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'touchend']) {
+      btn.addEventListener(type, (e) => e.stopPropagation());
+    }
+    return btn;
+  }
+
   /* ---------- Карточки прогресса ---------- */
   const RING_R = 19;
   const RING_C = 2 * Math.PI * RING_R;
@@ -325,5 +344,5 @@
     return api;
   }
 
-  T.ui = { icon, createInlineButton, createPackButton, createCard, formatBytes };
+  T.ui = { icon, createInlineButton, createPackButton, createStoryButton, createCard, formatBytes };
 })();

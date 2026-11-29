@@ -6,6 +6,8 @@
     en: {
       download: 'Download',
       downloadPack: 'Download pack',
+      downloadStory: 'Download story',
+      storyNotFound: 'Could not find the story media. Wait until it loads and try again.',
       cancel: 'Cancel',
       close: 'Close',
       retry: 'Retry',
@@ -34,6 +36,8 @@
     ru: {
       download: 'Скачать',
       downloadPack: 'Скачать весь пак',
+      downloadStory: 'Скачать историю',
+      storyNotFound: 'Не удалось найти медиа истории. Дождитесь загрузки и повторите.',
       cancel: 'Отменить',
       close: 'Закрыть',
       retry: 'Повторить',
